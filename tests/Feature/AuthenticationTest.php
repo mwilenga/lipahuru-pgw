@@ -60,8 +60,9 @@ class AuthenticationTest extends GatewayTestCase
         ]);
 
         $response->assertOk()
-            ->assertJsonPath('data.role', 'admin')
-            ->assertJsonPath('data.token', fn ($value) => ! empty($value));
+            ->assertJsonPath('data.requiresTwoFactor', true)
+            ->assertJsonPath('data.challengeId', fn ($value) => ! empty($value))
+            ->assertJsonMissingPath('data.token');
     }
 
     public function test_portal_login_routes_merchant_by_email(): void
@@ -84,9 +85,9 @@ class AuthenticationTest extends GatewayTestCase
         ]);
 
         $response->assertOk()
-            ->assertJsonPath('data.role', 'merchant')
-            ->assertJsonPath('data.user.merchantId', $credentials['merchant']->id)
-            ->assertJsonPath('data.token', fn ($value) => ! empty($value));
+            ->assertJsonPath('data.requiresTwoFactor', true)
+            ->assertJsonPath('data.challengeId', fn ($value) => ! empty($value))
+            ->assertJsonMissingPath('data.token');
     }
 
     public function test_portal_login_rejects_invalid_credentials(): void
