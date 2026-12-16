@@ -30,6 +30,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/admin/v1/login', [AdminAuthController::class, 'login']);
 Route::post('/v1/login', [AuthController::class, 'login']);
+Route::post('/v1/login/verify', [AuthController::class, 'verify']);
+Route::post('/v1/login/resend-code', [AuthController::class, 'resendCode']);
 
 Route::prefix('v1')->group(function (): void {
     Route::post('/merchant/register', [MerchantAuthController::class, 'register']);
